@@ -43,7 +43,7 @@ Para validar antes de enviar:
 
 ```sh
 git clone https://github.com/rmgladius/totalfoot
-cd brasfoot-next
+cd totalfoot
 cargo run --release -p brasfoot-datapack --bin brasfoot-data -- validate ../database
 ```
 
@@ -63,7 +63,7 @@ format = 1
 id = "seu-usuario/elencos-janeiro"
 kind = "patch"
 name = "Elencos de janeiro"
-extends = "brasfoot-next/database"
+extends = "rmgladius/totalfoot-database"
 ```
 
 Cada arquivo do patch substitui o mesmo arquivo do banco; o que o patch não traz continua vindo do banco. Clubes novos são pastas novas. Para tirar clubes ou ligas, use `[remove]` no manifest.
@@ -82,7 +82,7 @@ jobs:
     permissions:
       contents: write
     with:
-      base: brasfoot-next/database
+      base: rmgladius/totalfoot-database
 ```
 
 Depois é só colar o link do repositório na tela Patches.
