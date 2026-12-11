@@ -1,6 +1,8 @@
-# Brasfoot Next: banco de dados
+# TotalFoot: banco de dados
 
-O banco oficial do [Brasfoot Next](https://github.com/Brasfoot-Next/brasfoot-next): times, elencos, ligas, estaduais, escudos, camisas, troféus e seleções, num formato aberto de texto e imagens que qualquer pessoa pode ler, editar e estender.
+O banco do [TotalFoot](https://github.com/rmgladius/totalfoot): times, elencos, ligas, estaduais, escudos, camisas, troféus e seleções, num formato aberto de texto e imagens que qualquer pessoa pode ler, editar e estender.
+
+É uma cópia do [banco do Brasfoot Next](https://github.com/Brasfoot-Next/database), feito pela comunidade do Brasfoot Next e distribuído sob [CC BY-SA 4.0](LICENSE). O histórico de commits original está preservado aqui.
 
 | | |
 |---|---|
@@ -14,7 +16,7 @@ O banco oficial do [Brasfoot Next](https://github.com/Brasfoot-Next/brasfoot-nex
 
 ## No jogo
 
-O Brasfoot Next já vem com este banco cadastrado. Na tela de abertura, **Patches** mostra as fontes de dados: este banco embaixo e, por cima, os patches que você adicionar pelo link do GitHub. Os dados entram no **Novo jogo**; carreiras em andamento não mudam.
+O TotalFoot já vem com este banco cadastrado. Na tela de abertura, **Patches** mostra as fontes de dados: este banco embaixo e, por cima, os patches que você adicionar pelo link do GitHub. Os dados entram no **Novo jogo**; carreiras em andamento não mudam.
 
 O jogo baixa o pacote pronto do branch [`pack`](../../tree/pack), gerado automaticamente a cada mudança: poucos arquivos, com retomada e, numa atualização, só o que mudou.
 
@@ -31,7 +33,7 @@ trophies/<tipo>/<nome>.png
 
 Um clube é uma pasta: `club.toml` com nome, país, estado, nível, reputação, cores, clássicos, estádio e técnico; `squad.csv` com o elenco, que abre em qualquer planilha. Países pelo trigrama da FIFA, estados pela sigla.
 
-A especificação completa, com todos os campos e valores, está em [docs/patches.md](https://github.com/Brasfoot-Next/brasfoot-next/blob/main/docs/patches.md).
+A especificação completa, com todos os campos e valores, está em [docs/patches.md](https://github.com/rmgladius/totalfoot/blob/main/docs/patches.md).
 
 ## Contribuindo
 
@@ -40,7 +42,7 @@ Abra um pull request. Cada PR é validado automaticamente (campos obrigatórios,
 Para validar antes de enviar:
 
 ```sh
-git clone https://github.com/Brasfoot-Next/brasfoot-next
+git clone https://github.com/rmgladius/totalfoot
 cd brasfoot-next
 cargo run --release -p brasfoot-datapack --bin brasfoot-data -- validate ../database
 ```
@@ -76,7 +78,7 @@ on:
   pull_request:
 jobs:
   pack:
-    uses: Brasfoot-Next/brasfoot-next/.github/workflows/datapack.yml@main
+    uses: rmgladius/totalfoot/.github/workflows/datapack.yml@main
     permissions:
       contents: write
     with:
@@ -106,4 +108,4 @@ Fora o potencial e os espaços sobrando, a conversão preserva tudo que o jogo u
 
 Os dados deste repositório estão sob a [Creative Commons Atribuição-CompartilhaIgual 4.0](LICENSE): você pode copiar, modificar e redistribuir, inclusive em outros patches, desde que cite a fonte e mantenha a mesma licença.
 
-Nomes, escudos, camisas e marcas pertencem aos respectivos clubes, federações e jogadores, e aparecem aqui só para identificá-los num jogo de futebol. O Brasfoot Next é um projeto de fã, sem vínculo com os autores do Brasfoot original, com clubes ou com entidades do futebol.
+Nomes, escudos, camisas e marcas pertencem aos respectivos clubes, federações e jogadores, e aparecem aqui só para identificá-los num jogo de futebol. O TotalFoot é um projeto de fã, sem vínculo com os autores do Brasfoot original, com o projeto Brasfoot Next, com clubes ou com entidades do futebol.

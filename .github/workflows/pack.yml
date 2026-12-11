@@ -5,6 +5,6 @@ on:
   pull_request:
 jobs:
   pack:
-    uses: Brasfoot-Next/brasfoot-next/.github/workflows/datapack.yml@main
+    uses: rmgladius/totalfoot/.github/workflows/datapack.yml@main
     permissions:
       contents: write
